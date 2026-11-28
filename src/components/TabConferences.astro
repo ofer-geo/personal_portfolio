@@ -17,7 +17,26 @@ const awards = [
   },
 ];
 
+const publications = [
+  {
+    year: '2024',
+    title: 'Towards a Sustainable City Policy for Managing Shared Dockless E-Scooters',
+    venue: 'Procedia Computer Science, 238, 722–727 (ABMTrans 2024, Hasselt, Belgium)',
+    authors: 'Ofer Shahal, Aleksey Ogulenko, Arik Talor, Itzhak Benenson',
+    href: 'https://doi.org/10.1016/j.procs.2024.06.083',
+  },
+];
+
 const conferences = [
+  {
+    year: '2024',
+    month: '',
+    title: "From Data on Shared E-Scooters to Two-Wheel Vehicle Riders' Behavior: Route Choice as a Driver for Cycling Infrastructure Development",
+    event: '4th Annual & Students Conference — Israeli Smart Transportation Research Center',
+    location: "Ben-Gurion University, Be'er-Sheva, Israel",
+    type: 'Poster',
+    authors: 'Ofer Shahal, Aleksey Ogulenko, Itzhak Benenson',
+  },
   {
     year: '2024',
     month: 'April',
@@ -57,9 +76,28 @@ const conferences = [
 ];
 ---
 <div class="panel-inner">
-  <h2 class="panel-title">Conferences &amp; Recognition</h2>
+  <h2 class="panel-title">Publications, Conferences &amp; Recognition</h2>
 
   <div class="cr-sections">
+
+    <section class="cr-section">
+      <h3 class="cr-subtitle">Publications</h3>
+      <div class="conf-list">
+        {publications.map(p => (
+          <div class="conf-item">
+            <div class="conf-date">
+              <span class="conf-year">{p.year}</span>
+            </div>
+            <div class="conf-body">
+              <p class="conf-type">Peer-reviewed paper</p>
+              <h4 class="conf-title"><a href={p.href} target="_blank" rel="noopener noreferrer">"{p.title}"</a></h4>
+              <p class="conf-event">{p.venue}</p>
+              <p class="conf-authors">{p.authors}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
 
     <section class="cr-section">
       <h3 class="cr-subtitle">Conferences</h3>
@@ -184,4 +222,6 @@ const conferences = [
   .conf-item { grid-template-columns: 1fr; gap: 6px; }
   .conf-date { flex-direction: row; gap: 8px; align-items: baseline; }
 }
+.conf-title a { color: inherit; text-decoration: none; border-bottom: 1px solid #3D5E35; }
+.conf-title a:hover { color: #3D5E35; }
 </style>
