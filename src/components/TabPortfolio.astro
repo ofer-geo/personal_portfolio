@@ -3,8 +3,35 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const sections = [
   {
+    id: 'research',
+    label: 'Research: Urban Mobility & GeoAI',
+    projects: [
+      {
+        title: "Cycling Infrastructure & Shared E-Scooter Behaviour — MSc Thesis",
+        desc: 'Master\'s thesis analysing ~1M shared e-scooter trips in Tel Aviv-Yafo to measure how cycling infrastructure shapes route choice, parking location and demand.',
+        tags: ['Python', 'GeoPandas', 'Map Matching', 'Statistical Analysis', 'GIS'],
+        thumb: `${base}/maps/thesis-route-vs-shortest-path.jpg`,
+        href: `${base}/projects/escooter-cycling-thesis`,
+      },
+      {
+        title: 'Sustainable City Policy for Shared Dockless E-Scooters',
+        desc: 'Peer-reviewed paper (ABMTRANS 2024) analysing 1M Tel Aviv scooter rides to expose the demand–supply mismatch: oversupply locked in the city center, undersupply leaving peripheral users without a ride.',
+        tags: ['Python', 'TAZ Analysis', 'POPULUS / MDS', 'GeoPandas', 'Urban Policy'],
+        thumb: `${base}/maps/scooter-policy-fig3.png`,
+        href: `${base}/projects/scooter-supply-policy`,
+      },
+      {
+        title: 'Forecasting E-Scooter Pile-Ups — LightGBM vs Graph Neural Networks',
+        desc: 'Forecasts where shared e-scooters will pile up on Tel Aviv-Yafo pavements 1–6 hours ahead, on a 100 m grid built from a year of municipal MDS data. LightGBM is compared with spatio-temporal GNNs on a scooter-flow graph, under a strict once-only held-out test.',
+        tags: ['Python', 'LightGBM', 'PyTorch', 'GNN', 'GeoPandas'],
+        thumb: `${base}/maps/scooter-pileup-map.png`,
+        href: `${base}/projects/scooter-pileup-forecasting`,
+      },
+    ],
+  },
+  {
     id: 'datascience',
-    label: 'AI Product POCs, Data Science & Analysis',
+    label: 'Data Science & AI Projects',
     projects: [
       {
         title: 'Cadaster AI Assistant — Controlled Conversational Interface to Cadastral Data',
@@ -21,20 +48,6 @@ const sections = [
         href: `${base}/projects/gtfs-transit-agent`,
       },
       {
-        title: 'Forecasting E-Scooter Pile-Ups — LightGBM vs Graph Neural Networks',
-        desc: 'Forecasts where shared e-scooters will pile up on Tel Aviv-Yafo pavements 1–6 hours ahead, on a 100 m grid built from a year of municipal MDS data. LightGBM is compared with spatio-temporal GNNs on a scooter-flow graph, under a strict once-only held-out test.',
-        tags: ['Python', 'LightGBM', 'PyTorch', 'GNN', 'GeoPandas'],
-        thumb: `${base}/maps/scooter-pileup-map.png`,
-        href: `${base}/projects/scooter-pileup-forecasting`,
-      },
-      {
-        title: "Cycling Infrastructure & Shared E-Scooter Behaviour — MSc Thesis",
-        desc: 'Master\'s thesis analysing ~1M shared e-scooter trips in Tel Aviv-Yafo to measure how cycling infrastructure shapes route choice, parking location and demand.',
-        tags: ['Python', 'GeoPandas', 'Map Matching', 'Statistical Analysis', 'GIS'],
-        thumb: `${base}/maps/thesis-route-vs-shortest-path.jpg`,
-        href: `${base}/projects/escooter-cycling-thesis`,
-      },
-      {
         title: 'Predicting Bus Trip Performance with Machine Learning',
         desc: 'XGBoost classifier predicting whether a bus trip runs early, on-time or delayed from GTFS, SIRI and weather data — built with Tamir Edelstein (Elia Transportation Engineering) for Bar-Ilan University\'s Data Science programme.',
         tags: ['Python', 'XGBoost', 'SHAP', 'Optuna', 'scikit-learn'],
@@ -47,13 +60,6 @@ const sections = [
         tags: ['Python', 'Streamlit', 'Plotly', 'Folium', 'GTFS'],
         thumb: `${base}/maps/train-stations-dashboard-overview.png`,
         href: `${base}/projects/train-stations-dashboard`,
-      },
-      {
-        title: 'Sustainable City Policy for Shared Dockless E-Scooters',
-        desc: 'Peer-reviewed paper (ABMTRANS 2024) analysing 1M Tel Aviv scooter rides to expose the demand–supply mismatch: oversupply locked in the city center, undersupply leaving peripheral users without a ride.',
-        tags: ['Python', 'TAZ Analysis', 'POPULUS / MDS', 'GeoPandas', 'Urban Policy'],
-        thumb: `${base}/maps/scooter-policy-fig3.png`,
-        href: `${base}/projects/scooter-supply-policy`,
       },
     ],
   },
